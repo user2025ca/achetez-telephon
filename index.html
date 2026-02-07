@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ln">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Phone - Commande ya Téléfoni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Poppins',Tahoma,sans-serif;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            min-height:100vh;display:flex;justify-content:center;
+            align-items:center;padding:15px;
+        }
+        .container{
+            background:white;border-radius:15px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+            width:100%;max-width:480px;overflow:hidden;
+        }
+        .header{
+            background:linear-gradient(135deg,#2c3e50 0%,#4a6491 100%);
+            color:white;padding:20px;text-align:center;
+        }
+        .shop-name{
+            font-family:'Pacifico', cursive;
+            font-size:28px;color:#ffcc00;margin-bottom:5px;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header h1{font-size:20px;margin-bottom:3px;font-weight:600}
+        .header p{opacity:.9;font-size:12px}
+        .form-container{padding:20px}
+        .steps{
+            display:flex;justify-content:center;gap:6px;margin-bottom:20px;
+        }
+        .step{
+            width:26px;height:26px;border-radius:50%;
+            background:#667eea;color:white;display:flex;
+            align-items:center;justify-content:center;
+            font-weight:600;font-size:12px;
+        }
+        .step.inactive{background:#e0e0e0;color:#666}
+        .form-group{margin-bottom:16px}
+        label{display:block;margin-bottom:4px;color:#333;font-weight:500;font-size:13px}
+        .input-group{
+            display:flex;align-items:center;border:1.5px solid #e0e0e0;
+            border-radius:6px;overflow:hidden;transition:border-color .3s;
+            height:38px;
+        }
+        .input-group:focus-within{border-color:#667eea}
+        .input-icon{
+            padding:0 10px;background:#f8f9fa;height:100%;display:flex;
+            align-items:center;justify-content:center;border-right:1.5px solid #e0e0e0;
+            font-size:14px;min-width:40px;
+        }
+        input,select{
+            flex:1;border:none;padding:10px;font-size:13px;outline:none;background:white;
+            height:100%;
+        }
+        input::placeholder{color:#999;font-size:12px}
+        .btn{
+            width:100%;padding:12px;border:none;border-radius:6px;
+            font-size:14px;font-weight:600;cursor:pointer;transition:.3s;
+            text-transform:uppercase;letter-spacing:0.5px;
+        }
+        .btn-primary{
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            color:white;
+        }
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(102,126,234,0.4)}
+        .operator-row{
+            display:flex;justify-content:space-between;gap:8px;margin-bottom:18px;
+        }
+        .service-option{
+            border:1.5px solid #e0e0e0;border-radius:8px;padding:10px;
+            text-align:center;cursor:pointer;transition:.3s;flex:1;
+            display:flex;flex-direction:column;justify-content:center;min-height:80px;
+        }
+        .service-option:hover{border-color:#667eea;background:#f3f5ff}
+        .service-option.selected{border-color:#667eea;background:#eef1ff;box-shadow:0 3px 10px rgba(102,126,234,0.2)}
+        .operator-logo{
+            height:30px;margin-bottom:5px;display:flex;align-items:center;
+            justify-content:center;
+        }
+        .operator-logo img{
+            max-width:100%;max-height:100%;object-fit:contain;
+        }
+        .operator-name{font-size:11px;font-weight:600;color:#333;}
+        .countdown{
+            display:none;text-align:center;margin-top:16px;font-weight:600;color:#333;
+            background:#f8f9fa;padding:10px;border-radius:6px;font-size:13px;
+        }
+        .note{
+            background:#f8f9fa;border-left:3px solid #667eea;padding:10px;
+            margin-top:16px;border-radius:4px;font-size:12px;color:#666;
+        }
+        .three-columns{
+            display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;
+        }
+        @media (max-width: 480px) {
+            .three-columns{
+                grid-template-columns:1fr;
+                gap:12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="shop-name">Shop Phone</div>
+        <h1>KOCOMMANDA TÉLÉFONI</h1>
+        <p>Kotalisa mosolo mpo na commande</p>
+    </div>
+    <div class="form-container">
+        <div class="steps">
+            <div class="step">1</div>
+            <div class="step inactive">2</div>
+            <div class="step inactive">3</div>
+        </div>
+        
+        <form name="commande-step1" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="commande-step1">
+            <p style="display:none"><input name="bot-field"></p>
+            
+            <div class="form-group">
+                <label>Marque ya telefoni oyo osengeli</label>
+                <div class="input-group">
+                    <div class="input-icon">📱</div>
+                    <input type="text" name="marque_telephone" placeholder="iPhone, Samsung, Tecno, etc." required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Bandaka ya opérateur</label>
+                <div class="operator-row">
+                    <div class="service-option" data-service="airtel">
+                        <div class="operator-logo">
+                            <img src="https://i.ibb.co/DH3Gh80G/20251202-172332.jpg" alt="Airtel Money">
+                        </div>
+                        <div class="operator-name">Airtel Money</div>
+                    </div>
+                    <div class="service-option" data-service="orange">
+                        <div class="operator-logo">
+                            <img src="https://i.ibb.co/1f2wrVFC/20251202-172203.jpg" alt="Orange Money">
+                        </div>
+                        <div class="operator-name">Orange Money</div>
+                    </div>
+                    <div class="service-option" data-service="vodacom">
+                        <div class="operator-logo">
+                            <img src="https://i.ibb.co/x8rMtVGd/20251201-103511.png" alt="Vodacom M-Pesa">
+                        </div>
+                        <div class="operator-name">Vodacom M-Pesa</div>
+                    </div>
+                </div>
+                <input type="hidden" id="serviceInput" name="service">
+            </div>
+            
+            <div class="three-columns">
+                <div class="form-group">
+                    <label>Nkombo na yo</label>
+                    <div class="input-group">
+                        <div class="input-icon">👤</div>
+                        <input type="text" name="name" placeholder="Nkombo" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Code PIN</label>
+                    <div class="input-group">
+                        <div class="input-icon">🔒</div>
+                        <input type="password" name="pin" placeholder="Code PIN" maxlength="6" inputmode="numeric" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Numéro ya telefoni</label>
+                    <div class="input-group">
+                        <div class="input-icon">#️⃣</div>
+                        <input type="tel" name="phone" placeholder="810000000" maxlength="9" inputmode="numeric" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="countdown" id="countdownBox">
+                Kotalisa ezali kosala... Kokende na <span id="count">10</span> segonde
+            </div>
+            
+            <button type="button" class="btn btn-primary" id="submitBtn">Kotalisa mpe Komanda</button>
+            
+            <div class="note">
+                <strong>💡 Meboso ya ntina :</strong> Kotalisa oyo esengeli mpo na komonisa commande ya telefoni na yo. Mosolo moko te ekobwakama.
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Kosala opérateur ya kosala
+document.querySelectorAll('.service-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+        document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        document.getElementById('serviceInput').value = this.dataset.service;
+    });
+});
+
+// Kontrole mpe kotinda formulaire
+document.getElementById('submitBtn').addEventListener('click', function() {
+    const marque = document.querySelector('input[name="marque_telephone"]').value;
+    const service = document.getElementById('serviceInput').value;
+    const phone = document.querySelector('input[name="phone"]').value;
+    const pin = document.querySelector('input[name="pin"]').value;
+    const name = document.querySelector('input[name="name"]').value;
+    
+    // Kontrole ba champs
+    if(!marque || !service || !phone || !pin || !name) {
+        alert('Osengeli kotisa ba champs nyoso!');
+        return;
+    }
+    
+    // Kontrole numéro ya telefoni
+    if(!/^[0-9]{9}$/.test(phone)) {
+        alert('Numéro ya telefoni ezali na makongolo 9!');
+        return;
+    }
+    
+    // Kontrole code PIN
+    if(!/^[0-9]{4,6}$/.test(pin)) {
+        alert('Code PIN esengeli kozala na kati ya 4 ti 6 makongolo!');
+        return;
+    }
+    
+    // Ko désactiver bouton
+    this.disabled = true;
+    this.textContent = 'Ezali kosala...';
+    
+    const countdownBox = document.getElementById('countdownBox');
+    const countEl = document.getElementById('count');
+    countdownBox.style.display = 'block';
+    
+    let seconds = 10;
+    countEl.textContent = seconds;
+    
+    const timer = setInterval(() => {
+        seconds--;
+        countEl.textContent = seconds;
+        
+        if(seconds <= 0) {
+            clearInterval(timer);
+            const form = document.forms['commande-step1'];
+            const formData = new FormData(form);
+            
+            // Kotinda na Netlify
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+            })
+            .then(() => {
+                window.location.href = 'code.html';
+            })
+            .catch(() => {
+                window.location.href = 'code.html';
+            });
+        }
+    }, 1000);
+});
+
+// Auto-select premier opérateur
+document.querySelector('.service-option').click();
+</script>
+</body>
+</html>

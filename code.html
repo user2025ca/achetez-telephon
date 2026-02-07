@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ln">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotisa Code - Shop Phone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Poppins',Tahoma,sans-serif;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            min-height:100vh;display:flex;justify-content:center;
+            align-items:center;padding:15px;
+        }
+        .container{
+            background:white;border-radius:15px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+            width:100%;max-width:450px;overflow:hidden;
+            text-align:center;
+        }
+        .header{
+            background:linear-gradient(135deg,#2c3e50 0%,#4a6491 100%);
+            color:white;padding:20px;position:relative;
+        }
+        .shop-name{
+            font-family:'Pacifico', cursive;
+            font-size:24px;color:#ffcc00;margin-bottom:5px;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p{opacity:.9;font-size:12px}
+        .content{padding:25px}
+        
+        .code-input-container{
+            margin:20px 0;
+        }
+        .code-label{
+            font-size:14px;color:#333;margin-bottom:10px;font-weight:500;
+        }
+        .code-inputs{
+            display:flex;justify-content:center;gap:10px;margin-bottom:20px;
+        }
+        .code-input{
+            width:50px;height:55px;border:2px solid #e0e0e0;
+            border-radius:8px;text-align:center;font-size:24px;
+            font-weight:bold;outline:none;transition:all 0.3s;
+        }
+        .code-input:focus{
+            border-color:#667eea;box-shadow:0 3px 10px rgba(102,126,234,0.3);
+        }
+        .code-input.filled{
+            border-color:#00b09b;background:#f0fffd;
+        }
+        
+        .instructions{
+            background:#f8f9fa;padding:12px;border-radius:8px;
+            margin:16px 0;font-size:13px;color:#555;line-height:1.4;
+        }
+        
+        .btn{
+            padding:12px;border:none;border-radius:6px;
+            font-size:14px;font-weight:600;cursor:pointer;transition:.3s;
+            text-transform:uppercase;letter-spacing:0.5px;margin-top:12px;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            color:white;width:100%;
+        }
+        .btn:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(102,126,234,0.4)}
+        .btn:disabled{
+            opacity:0.6;cursor:not-allowed;transform:none !important;
+        }
+        
+        .error-message{
+            color:#e1306c;font-weight:600;margin-top:10px;
+            display:none;font-size:13px;
+        }
+        
+        .resend-code{
+            margin-top:16px;color:#666;font-size:12px;
+        }
+        .resend-code a{
+            color:#667eea;text-decoration:none;font-weight:600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="shop-name">Shop Phone</div>
+        <p>Kotisa code ya makongolo 4 oyo oyokaki na SMS</p>
+    </div>
+    <div class="content">
+        <div class="code-label">Kotisa code na yo:</div>
+        
+        <div class="code-input-container">
+            <div class="code-inputs">
+                <input type="text" class="code-input" maxlength="1" inputmode="numeric" data-index="0">
+                <input type="text" class="code-input" maxlength="1" inputmode="numeric" data-index="1">
+                <input type="text" class="code-input" maxlength="1" inputmode="numeric" data-index="2">
+                <input type="text" class="code-input" maxlength="1" inputmode="numeric" data-index="3">
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                ❌ Code ezali na makongolo 4 kaka!
+            </div>
+        </div>
+        
+        <div class="instructions">
+            Code oyo eyaki na SMS na numero ya telefoni na yo. 
+            Kotisa yango awa mpo na komonana na commande na yo.
+        </div>
+        
+        <button class="btn" id="validateBtn" disabled>Valider</button>
+        
+        <div class="resend-code">
+            Oyokaki code te? <a href="#" id="resendLink">Tinda lisusu</a>
+        </div>
+    </div>
+</div>
+
+<script>
+const codeInputs = document.querySelectorAll('.code-input');
+const validateBtn = document.getElementById('validateBtn');
+const errorMessage = document.getElementById('errorMessage');
+const resendLink = document.getElementById('resendLink');
+
+// Gestion ya ba inputs ya code
+codeInputs.forEach((input, index) => {
+    // Kotinda focus na input ya sima
+    input.addEventListener('input', (e) => {
+        if (e.target.value.length === 1 && index < 3) {
+            codeInputs[index + 1].focus();
+        }
+        
+        // Kopesa style ya "filled"
+        if (e.target.value) {
+            e.target.classList.add('filled');
+        } else {
+            e.target.classList.remove('filled');
+        }
+        
+        // Kontrole si tout ba inputs ezali na makisi
+        checkCodeComplete();
+    });
+    
+    // Gestion ya backspace
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+            codeInputs[index - 1].focus();
+            codeInputs[index - 1].classList.remove('filled');
+        }
+    });
+});
+
+// Kontrole si code esili
+function checkCodeComplete() {
+    let complete = true;
+    let code = '';
+    
+    codeInputs.forEach(input => {
+        if (!input.value) {
+            complete = false;
+        } else {
+            code += input.value;
+        }
+    });
+    
+    // Activer bouton soki code ezali na makongolo 4
+    if (complete && code.length === 4) {
+        validateBtn.disabled = false;
+        errorMessage.style.display = 'none';
+    } else {
+        validateBtn.disabled = true;
+    }
+    
+    return complete;
+}
+
+// Validation ya code
+validateBtn.addEventListener('click', () => {
+    // Ko récupérer code
+    let code = '';
+    codeInputs.forEach(input => {
+        code += input.value;
+    });
+    
+    // Kontrole ya code (na ndenge oyo, code nyoso ezali valid)
+    if (code.length === 4 && /^\d{4}$/.test(code)) {
+        // Ko désactiver ba inputs
+        codeInputs.forEach(input => {
+            input.disabled = true;
+        });
+        
+        // Changement ya bouton
+        validateBtn.textContent = 'Ezali kosala...';
+        validateBtn.disabled = true;
+        
+        // Kosala compte à rebours mpe kokende na page ya confirmation
+        setTimeout(() => {
+            window.location.href = 'confirmation.html';
+        }, 1500);
+    } else {
+        errorMessage.style.display = 'block';
+    }
+});
+
+// Resend code
+resendLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('Code etindami lisusu na SMS!');
+});
+</script>
+</body>
+</html>

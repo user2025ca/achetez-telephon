@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ln">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande Esili - Shop Phone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Poppins',Tahoma,sans-serif;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            min-height:100vh;display:flex;justify-content:center;
+            align-items:center;padding:15px;
+        }
+        .container{
+            background:white;border-radius:15px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+            width:100%;max-width:450px;overflow:hidden;
+            text-align:center;
+        }
+        .header{
+            background:linear-gradient(135deg,#00b09b 0%,#96c93d 100%);
+            color:white;padding:35px 20px;position:relative;
+        }
+        .shop-name{
+            font-family:'Pacifico', cursive;
+            font-size:28px;color:#ffcc00;margin-bottom:10px;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header h1{
+            font-size:26px;margin-bottom:10px;font-weight:600;
+        }
+        .content{
+            padding:30px 20px;
+        }
+        .success-icon{
+            font-size:70px;margin:15px 0;color:#00b09b;
+        }
+        .message{
+            font-size:20px;color:#2c3e50;margin-bottom:20px;
+            font-weight:600;
+        }
+        .sub-message{
+            font-size:14px;color:#666;margin-bottom:25px;
+            line-height:1.5;
+        }
+        .btn-container{
+            display:flex;flex-direction:column;gap:12px;
+        }
+        .btn{
+            padding:12px;border:none;border-radius:6px;
+            font-size:14px;font-weight:600;cursor:pointer;transition:.3s;
+            text-transform:uppercase;letter-spacing:0.5px;
+            color:white;text-decoration:none;display:block;
+        }
+        .btn-primary{
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+        }
+        .btn-whatsapp{
+            background:linear-gradient(135deg,#25D366 0%,#128C7E 100%);
+        }
+        .btn:hover{
+            transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,0.15);
+        }
+        .whatsapp-icon{
+            margin-right:6px;font-size:18px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="shop-name">Shop Phone</div>
+        <h1>COMMANDE VALIDÉE</h1>
+    </div>
+    <div class="content">
+        <div class="success-icon">✅</div>
+        <div class="message">Commande na yo esili malamu!</div>
+        <div class="sub-message">
+            Téléfoni na yo ekoya na ndako na yo na mikolo 2-3. 
+            Tokoyebisa yo na SMS ntango ekoya.
+        </div>
+        
+        <div class="btn-container">
+            <a href="index.html" class="btn btn-primary">Komanda Téléfoni Mosusu</a>
+            
+            <a href="https://wa.me/message/ZZMHA7A666VHE1" 
+               target="_blank" 
+               class="btn btn-whatsapp">
+                <span class="whatsapp-icon">💬</span>
+                Cliquez ici pour communiquer avec l'agent
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
